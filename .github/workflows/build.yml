@@ -8,8 +8,8 @@ on:
     types: [opened, synchronize, reopened]
 
 jobs:
-  sonarqube:
-    name: SonarQube Security Scan
+  security-scan:
+    name: Security Scanning
     runs-on: ubuntu-latest
 
     steps:
@@ -17,6 +17,17 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Bandit
+        run: pip install bandit
+
+      - name: Bandit Security Scan
+        run: bandit -r . -f txt
 
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v8
