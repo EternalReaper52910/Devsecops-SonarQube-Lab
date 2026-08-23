@@ -1,28 +1,36 @@
-from flask import Flask, request
+import os
 import subprocess
 
-app = Flask(__name__)
 
-# Intentionally hardcoded credentials for the DevSecOps lab
-USERNAME = "admin"
-PASSWORD = "admin123"
+USERNAME = os.getenv("APP_USERNAME")
+PASSWORD = os.getenv("APP_PASSWORD")
+API_KEY = os.getenv("API_KEY")
 
-@app.route("/")
-def home():
-    return "DevSecOps Security Scanning Demo"
 
-@app.route("/run")
-def run_command():
-    command = request.args.get("command")
+def calculate(a, b):
+    return a + b
 
-    # INTENTIONALLY VULNERABLE: command injection
-    result = subprocess.check_output(
+
+def run_command(command):
+    return subprocess.run(
         command,
-        shell=True,
+        shell=False,
+        capture_output=True,
         text=True
     )
 
-    return result
+
+def login(username, password):
+    if username == USERNAME and password == PASSWORD:
+        return "Login successful"
+    return "Invalid credentials"
+
 
 if __name__ == "__main__":
-    app.run()
+    print("DevSecOps Security Scanning Demo")
+
+    username = os.getenv("APP_USERNAME", "")
+    password = os.getenv("APP_PASSWORD", "")
+
+    print(login(username, password))
+    print(calculate(2, 2))
