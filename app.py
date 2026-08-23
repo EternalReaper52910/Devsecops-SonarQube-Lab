@@ -1,5 +1,4 @@
 import os
-import subprocess
 
 
 USERNAME = os.getenv("APP_USERNAME")
@@ -9,15 +8,6 @@ API_KEY = os.getenv("API_KEY")
 
 def calculate(a, b):
     return a + b
-
-
-def run_command(command):
-    return subprocess.run(
-        command,
-        shell=False,
-        capture_output=True,
-        text=True
-    )
 
 
 def login(username, password):
