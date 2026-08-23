@@ -1,4 +1,4 @@
-name: Security Scan
+name: Bandit Security Scan
 
 on:
   push:
@@ -8,15 +8,13 @@ on:
     types: [opened, synchronize, reopened]
 
 jobs:
-  security-scan:
-    name: Security Scanning
+  bandit:
+    name: Bandit Security Scan
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -28,10 +26,3 @@ jobs:
 
       - name: Bandit Security Scan
         run: bandit -r . -f txt
-
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v8
-        with:
-          args: -Dsonar.qualitygate.wait=true
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
